@@ -12,6 +12,7 @@ const WORK_CATEGORIES = [
   'Retention & Client Cadence',
   'Technical Education & Skills Lab',
   'Generative AI & Prompt Engineering',
+  'Web Design & AI Vibe Coding',
 ];
 
 export const WorkArchivePage: React.FC = () => {
@@ -44,7 +45,7 @@ export const WorkArchivePage: React.FC = () => {
           All <span className="font-display italic">systems</span>
         </h1>
         <p className="text-sm md:text-base text-muted max-w-xl mb-10">
-          Complete directory of proprietary engines, AI workflow launchers, and interactive labs engineered by Stephen Pascua.
+          Complete directory of proprietary engines, AI workflow launchers, interactive labs, and websites engineered by Stephen Pascua.
         </p>
 
         {/* Category Filter Tabs */}

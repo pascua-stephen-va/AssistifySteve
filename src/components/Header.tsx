@@ -141,9 +141,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCommandPalette }) => {
       />
       <span className="relative z-10 w-full h-full rounded-full overflow-hidden bg-bg flex items-center justify-center">
         <img
-          src="./assets/aistudio/AssistifySteve_Header_Logo_b4eee9f2.jpg"
+          src="./assets/aistudio/exec-21d53f67-1ccd-4029-a5aa-7cbd6e391364_transparent_172a67f2.png"
           alt="AssistifySteve logo"
-          className="w-full h-full object-cover object-center scale-[1.16] rounded-full"
+          className="w-full h-full object-cover object-center scale-[1.22] rounded-full"
         />
       </span>
     </a>

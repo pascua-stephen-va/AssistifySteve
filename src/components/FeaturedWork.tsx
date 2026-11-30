@@ -21,6 +21,7 @@ const WORK_CATEGORIES = [
   'Retention & Client Cadence',
   'Technical Education & Skills Lab',
   'Generative AI & Prompt Engineering',
+  'Web Design & AI Vibe Coding',
 ];
 
 const SHORT_CATEGORY_LABELS: Record<string, string> = {
@@ -30,6 +31,7 @@ const SHORT_CATEGORY_LABELS: Record<string, string> = {
   'Retention & Client Cadence': 'Retention',
   'Technical Education & Skills Lab': 'Education',
   'Generative AI & Prompt Engineering': 'Generative AI',
+  'Web Design & AI Vibe Coding': 'Web & Vibe Coding',
 };
 
 export const FeaturedWork: React.FC = () => {
@@ -82,7 +84,7 @@ export const FeaturedWork: React.FC = () => {
               Featured <span className="font-display italic">systems</span>
             </h2>
             <p className="text-sm md:text-base text-muted max-w-lg">
-              A selection of engineered tools and AI workflows I&apos;ve built, from concept to launch.
+              A selection of engineered tools, AI workflows, and websites I&apos;ve built, from concept to launch.
             </p>
           </div>
 

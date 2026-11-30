@@ -39,6 +39,9 @@ test('filterCommandItems matches by label, keyword, and multi-token queries with
   assert.equal(multiToken.length, 1);
   assert.equal(multiToken[0]?.id, 'action-copy-email');
 
+  const webvibeMatches = filterCommandItems(COMMAND_PALETTE_ITEMS, 'webvibe');
+  assert.ok(webvibeMatches.some((item) => item.id === 'action-webvibe'));
+
   const noMatches = filterCommandItems(COMMAND_PALETTE_ITEMS, 'nonexistent-xyz');
   assert.equal(noMatches.length, 0);
 });

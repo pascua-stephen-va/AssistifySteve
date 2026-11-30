@@ -2,14 +2,15 @@ import { PortfolioItem, ServiceItem, ToolItem } from '../types/index.ts';
 
 export const BRAND_DATA = {
   name: 'AssistifySteve',
-  title: 'IT & Administrative Virtual Assistant',
+  title: 'IT, Admin VA & AI Vibe Coding Website Builder',
   credibilityAnchor: 'TESDA Virtual Assistant Services Level III Coach / Trainer',
   tagline: 'Simplify. Organize. Automate. Assistified.',
   yearsExperience: '10+',
   valueProposition:
-    '10+ years of hands-on experience bridging IT Systems & Technical Support, Business Operations, Executive Administrative Assistance, and VA Coaching.',
+    '10+ years of hands-on experience bridging IT Systems & Technical Support, Executive Operations, AI Vibe Coding & Website Building, and VA Coaching.',
   email: 'steve@webvi.be',
   booking: 'https://cal.com/webvibe/assistifysteve',
+  studioUrl: 'https://webvi.be',
   whatsapp: 'https://wa.me/639922442290',
   viber: 'viber://chat?number=%2B639922442290',
   phone: 'tel:+639922442290',
@@ -88,6 +89,30 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Executive Support Performance Scorecard',
     ],
     icon: 'HeartHandshake',
+  },
+  {
+    id: 'web-vibe-coding',
+    title: 'AI Vibe Coding & Website Creation',
+    tag: 'WebVibe Studio',
+    tagColor: 'bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300 border-violet-200 dark:border-violet-800',
+    summary:
+      'Strategy-led website design, AI vibe coding, and modern web engineering through WebVibe Studio—building fast, conversion-focused websites and interactive web apps.',
+    scope: [
+      'Website Design & Build: flagship marketing sites, storefronts, and custom React platforms (4–6 weeks)',
+      'AI Vibe Coding & Rapid Prototyping: transforming concepts and internal workflows into live web applications',
+      'Website Refresh: UX & conversion audits, visual modernization, and responsive layout polish (2–3 weeks)',
+      'Ongoing Website Care: monthly retainer for iterative landing pages, uptime, speed checks & security updates',
+      'Core Web Vitals optimization (< 1.0s mobile target), technical SEO foundations & clean DNS launch',
+    ],
+    deliverables: [
+      'Creative Brief, Sitemap & Interactive Wireframe Prototypes',
+      'Custom Responsive Visual System & Production React Codebase',
+      'Core Web Vitals, Technical SEO & Analytics Launch QA',
+      'Walkthrough Guides, CMS Handoff & Ongoing Website Care',
+    ],
+    icon: 'Globe',
+    externalUrl: 'https://webvi.be',
+    externalLabel: 'Visit WebVibe Studio',
   },
 ];
 
@@ -186,6 +211,25 @@ export const FEATURED_WORK: PortfolioItem[] = [
       'Exportable shot-by-shot production boards for directors and creative agencies',
     ],
     impactMetric: 'Reduces creative prompt development and visual iteration time by 80%',
+  },
+  {
+    id: 'webvibe-studio',
+    step: '06',
+    title: 'WebVibe Studio',
+    url: 'https://webvi.be',
+    badge: 'Boutique Web Design & AI Vibe Coding Studio',
+    summary:
+      'A strategy-led boutique web design and development studio crafting high-conversion websites, rapid refreshes, and AI vibe-coded digital experiences for founders and growing brands.',
+    category: 'Web Design & AI Vibe Coding',
+    accent: 'from-violet-600 to-indigo-600',
+    accentBorder: 'hover:border-violet-500/50',
+    capabilities: [
+      'Website Design & Build engineered from first principles in modern React with custom visual systems',
+      'Rapid 2–3 week Website Refresh sprints to sharpen typography, mobile journeys, and enquiry CTAs',
+      'Ongoing Website Care retainers for iterative landing pages, uptime monitoring, and swift updates',
+      'Senior-led four-stage cadence (Discover, Plan, Create, Launch) with sub-second mobile load targets',
+    ],
+    impactMetric: 'Engineered for < 1.0s mobile load speeds, instant brand authority, and measurable conversion',
   },
 ];
 
@@ -287,5 +331,40 @@ export const TOOLS_DATA: ToolItem[] = [
     description: 'Webinar hosting, breakout room facilitation, cloud recording & transcript triage.',
     featuredInWorkflow: 'Client Consultations & Coaching Workshops',
     proficiencyLevel: 'Host / Admin',
+  },
+  {
+    name: 'Slack',
+    category: 'CRM & Communications',
+    description: 'Async team channels, automated workflow builder alerts, guest access & client workspaces.',
+    featuredInWorkflow: 'Executive Operations, Client Retainers & Incident Triage',
+    proficiencyLevel: 'Expert Admin',
+  },
+  {
+    name: 'Claude',
+    category: 'AI & Copilots',
+    description: 'Long-context reasoning, structured SOP drafting, technical writing & AI pair-programming.',
+    featuredInWorkflow: 'AI Vibe Coding, System Architecture & Executive Copy',
+    proficiencyLevel: 'Advanced',
+  },
+  {
+    name: 'Google AI Studio',
+    category: 'Vibe Coding & Dev',
+    description: 'Rapid AI vibe coding, multimodal Gemini prototyping, and full-stack web app generation.',
+    featuredInWorkflow: 'AI Vibe Coding & Custom Web Application Launches',
+    proficiencyLevel: 'Advanced Builder',
+  },
+  {
+    name: 'Lovable',
+    category: 'Vibe Coding & Dev',
+    description: 'Prompt-driven React UI generation, rapid MVP iteration, and modern responsive web builds.',
+    featuredInWorkflow: 'Rapid Website Prototyping & Client Concept Demos',
+    proficiencyLevel: 'Advanced Builder',
+  },
+  {
+    name: 'GitHub',
+    category: 'Vibe Coding & Dev',
+    description: 'Version control, automated GitHub Actions CI/CD pipelines, Pages hosting & release management.',
+    featuredInWorkflow: 'Website Deployment, Source Control & Automated Publishing',
+    proficiencyLevel: 'Advanced',
   },
 ];

@@ -14,6 +14,10 @@ const TOOL_ICONS: Record<string, string> = {
   'Gemini': './assets/aistudio/Google_Gemini_68161a74.png',
   'Google Gemini': './assets/aistudio/Google_Gemini_68161a74.png',
   'Perplexity': './assets/aistudio/Perplexity_b7ce5a86.png',
+  'Claude': './assets/aistudio/Claude_c202ec99.png',
+  'Google AI Studio': './assets/aistudio/Google_AI_Studio_97c1c656.png',
+  'Lovable': './assets/aistudio/Lovable_27cd32c1.png',
+  'GitHub': './assets/aistudio/GitHub_dc0659f1.png',
   'Notion': './assets/aistudio/Notion_f1137a11.png',
   'monday.com': './assets/aistudio/Monday.com_fb6f7eb0.png',
   'Trello': './assets/aistudio/Trello_8cddd64a.png',
@@ -22,11 +26,15 @@ const TOOL_ICONS: Record<string, string> = {
   'Microsoft Teams': './assets/aistudio/Microsoft_Teams_ed2675b2.png',
   'Zoom': './assets/aistudio/Zoom_Workspace_16a630bb.png',
   'Zoom Workspace': './assets/aistudio/Zoom_Workspace_16a630bb.png',
+  'Slack': './assets/aistudio/Slack_b2ecdf35.png',
 };
+
+const DARK_INVERT_ICONS = new Set(['GitHub']);
 
 const CATEGORIES = [
   'All',
   'AI & Copilots',
+  'Vibe Coding & Dev',
   'Cloud Workspaces',
   'Work Management',
   'CRM & Communications',
@@ -52,12 +60,13 @@ export const ToolsGrid: React.FC = () => {
   const getToolVisual = (name: string) => {
     const iconPath = TOOL_ICONS[name];
     if (!iconPath) return null;
+    const invertClass = DARK_INVERT_ICONS.has(name) ? 'invert' : '';
     return (
       <img
         src={iconPath}
         alt={`${name} icon`}
         referrerPolicy="no-referrer"
-        className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
+        className={`w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-110 ${invertClass}`}
         loading="lazy"
       />
     );
@@ -77,8 +86,8 @@ export const ToolsGrid: React.FC = () => {
           <h2 className="text-4xl md:text-6xl font-normal tracking-tight text-text-primary mb-3">
             Tools I <span className="font-display italic">work with</span>
           </h2>
-          <p className="text-sm md:text-base text-muted max-w-xl">
-            14 production-grade productivity platforms, enterprise cloud workspaces, AI copilots, and client management ecosystems.
+          <p className="text-sm md:text-base text-muted max-w-2xl">
+            {TOOLS_DATA.length} production-grade productivity platforms, AI vibe coding builders, enterprise cloud workspaces, and client management ecosystems.
           </p>
         </ScrollReveal>
 

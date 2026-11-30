@@ -9,6 +9,7 @@ import { ScrollReveal } from './ScrollReveal.tsx';
 const FOOTER_VIDEO_URL = './assets/aistudio/motionsites-background-1ed54127_db250406.mp4';
 
 const INQUIRY_TOPICS = [
+  'Website Creation & AI Vibe Coding',
   'Executive VA & Operations',
   'IT Systems & Security',
   'Customer & Client Care',
@@ -87,6 +88,7 @@ export const Contact: React.FC = () => {
   const viberHref = `${BRAND_DATA.viber}&draft=${getEncodedBody()}`;
 
   const socialLinks = [
+    { name: 'WebVibe Studio', url: BRAND_DATA.studioUrl },
     { name: 'Upwork', url: BRAND_DATA.social.upwork },
     { name: 'LinkedIn', url: BRAND_DATA.social.linkedin },
     { name: 'Facebook', url: BRAND_DATA.social.facebook },
@@ -450,8 +452,14 @@ export const Contact: React.FC = () => {
 
         {/* Footer Bar */}
         <div className="pt-8 border-t border-stroke flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-          <div>
-            © 2026 {BRAND_DATA.name} · Stephen Pascua
+          <div className="inline-flex items-center gap-1.5">
+            <span>© 2026</span>
+            <img
+              src="./assets/aistudio/exec-c79f161e-5003-43e5-a0d9-0035651b910e_transparent_211db0f4.png"
+              alt="AssistifySteve"
+              className="h-5 w-auto object-contain translate-y-[1px] select-none"
+            />
+            <span>· Stephen Pascua</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6">

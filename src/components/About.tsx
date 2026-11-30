@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Terminal, BookOpen, ArrowRight } from 'lucide-react';
+import { Award, Terminal, BookOpen, ArrowRight, Globe, ArrowUpRight } from 'lucide-react';
 import { BRAND_DATA } from '../data/portfolioData.ts';
 import { ScrollReveal } from './ScrollReveal.tsx';
 
@@ -20,7 +20,7 @@ export const About: React.FC = () => {
                   <div className="w-full h-full rounded-full bg-bg overflow-hidden">
                     <img
                       src="./assets/aistudio/Gemini_Generated_Image_rsaybqrsaybqrsay_-_Copy_69138b59.jpg"
-                      alt="Stephen Pascua — IT & Administrative Virtual Assistant"
+                      alt="Stephen Pascua — IT, Admin VA & AI Vibe Coding Website Builder"
                       className="w-full h-full rounded-full object-cover object-top"
                     />
                   </div>
@@ -75,16 +75,25 @@ export const About: React.FC = () => {
             <div className="space-y-4 text-sm md:text-base text-muted leading-relaxed mb-8">
               <p>
                 With over <strong className="text-text-primary font-medium">10+ years of hands-on industry experience</strong>,
-                Steve operates at the intersection of technical IT rigor, high-stakes executive operations, and operational coaching.
-                Where most administrative support operates reactively, Steve builds the underlying system architecture first.
+                Steve operates at the intersection of technical IT rigor, executive operations, AI vibe coding &amp; website building,
+                and operational coaching. Where most administrative support operates reactively, Steve builds the underlying system architecture first.
               </p>
               <p>
-                From untangling sprawling Google Workspace and Microsoft 365 permissions to authoring airtight SOPs and launching
-                AI-assisted execution checklists, every workflow is engineered for zero-friction consistency.
+                From untangling sprawling Google Workspace and Microsoft 365 permissions to authoring airtight SOPs and shipping
+                high-converting websites through{' '}
+                <a
+                  href={BRAND_DATA.studioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-primary underline decoration-brand-blue/60 underline-offset-4 hover:text-brand-light transition-colors"
+                >
+                  WebVibe Studio
+                </a>
+                , every digital asset and workflow is engineered for zero-friction consistency.
               </p>
               <p>
-                As a certified coach and trainer, Steve doesn&apos;t just execute tasks—he trains and upskills teams in industry best practices,
-                ensuring your operational infrastructure scales sustainably.
+                As a certified coach and trainer, Steve doesn&apos;t just execute tasks—he builds custom web tools and upskills teams in
+                industry best practices, ensuring your digital presence and operational infrastructure scale sustainably.
               </p>
             </div>
 
@@ -108,6 +117,27 @@ export const About: React.FC = () => {
                 <p className="text-xs text-muted leading-relaxed">
                   Authoring step-by-step SOPs and training materials that reduce ambiguity and onboarding latency.
                 </p>
+              </div>
+
+              <div className="sm:col-span-2 p-5 rounded-2xl bg-surface/60 border border-brand-blue/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-1.5 text-sm font-medium text-text-primary">
+                    <Globe className="w-4 h-4 text-brand-blue" />
+                    <span>AI Vibe Coding &amp; Website Builder</span>
+                  </div>
+                  <p className="text-xs text-muted leading-relaxed max-w-lg">
+                    Crafting fast, strategy-led websites, rapid refreshes, and AI vibe-coded web applications through WebVibe Studio.
+                  </p>
+                </div>
+                <a
+                  href={BRAND_DATA.studioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-bg border border-stroke hover:border-brand-blue text-xs font-medium text-text-primary transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+                >
+                  <span>webvi.be</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-brand-blue" />
+                </a>
               </div>
             </div>
 

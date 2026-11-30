@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { HlsBackgroundVideo } from './HlsBackgroundVideo.tsx';
 
 const HERO_ROLES: { article: string; label: string }[] = [
+  { article: 'An', label: 'AI Vibe Coder' },
+  { article: 'A', label: 'Website Builder' },
   { article: 'An', label: 'IT Specialist' },
   { article: 'An', label: 'Ops Architect' },
   { article: 'A', label: 'VA Mentor' },
@@ -61,10 +63,14 @@ export const Hero: React.FC = () => {
 
       {/* Centered Hero Content */}
       <div className="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
-        {/* Eyebrow */}
-        <p className="blur-in text-xs text-muted uppercase tracking-[0.3em] mb-8">
-          ASSISTIFYSTEVE
-        </p>
+        {/* Brand Wordmark */}
+        <div className="blur-in mb-7">
+          <img
+            src="./assets/aistudio/exec-c79f161e-5003-43e5-a0d9-0035651b910e_transparent_211db0f4.png"
+            alt="AssistifySteve"
+            className="h-9 sm:h-11 md:h-12 w-auto object-contain select-none"
+          />
+        </div>
 
         {/* Name */}
         <h1 className="name-reveal text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6">
@@ -84,8 +90,8 @@ export const Hero: React.FC = () => {
         </p>
 
         {/* Description */}
-        <p className="blur-in text-sm md:text-base text-muted max-w-md mx-auto mb-12 leading-relaxed">
-          Designing seamless operational workflows and resilient IT systems by focusing on the unique nuances that bring remote teams to life.
+        <p className="blur-in text-base md:text-lg font-normal text-white/95 max-w-xl mx-auto mb-12 leading-relaxed [text-shadow:0_2px_18px_rgba(0,0,0,0.95),0_1px_4px_rgba(0,0,0,0.95)]">
+          Designing seamless operational workflows, resilient IT systems, and AI vibe-coded websites that bring modern brands and remote teams to life.
         </p>
 
         {/* CTA Buttons */}

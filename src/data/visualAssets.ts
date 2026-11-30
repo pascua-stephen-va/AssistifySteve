@@ -3,6 +3,7 @@ import workTaskScriptImg from '../assets/images/work_task_script_1794929784839.j
 import workTaskPulseImg from '../assets/images/work_task_pulse_1794929783144.jpg';
 import workDataAnalyticsImg from '../assets/images/work_data_analytics_1794929783684.jpg';
 import workScriptSceneImg from '../assets/images/work_script_scene_1794929785172.jpg';
+import workWebVibeImg from '../assets/images/work_webvibe_studio_1796055301377.jpg';
 import explorationArchImg from '../assets/images/exploration_architecture_1794929785309.jpg';
 
 export const WORK_IMAGES: Record<string, string> = {
@@ -11,6 +12,7 @@ export const WORK_IMAGES: Record<string, string> = {
   'task-pulse': workTaskPulseImg,
   'da-101': workDataAnalyticsImg,
   'script-to-scene': workScriptSceneImg,
+  'webvibe-studio': workWebVibeImg,
 };
 
 export const VISUAL_GALLERY_IMAGES = {

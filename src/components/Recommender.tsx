@@ -5,6 +5,7 @@ import { RecommendationResult } from '../types/index.ts';
 import { ScrollReveal } from './ScrollReveal.tsx';
 
 const SAMPLE_PROMPTS = [
+  'Launching a custom website or AI vibe-coded web app',
   'Inbox overload and scheduling conflicts',
   'Manual data entry and spreadsheet consolidation',
   'Setting up Google Workspace and security permissions',

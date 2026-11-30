@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Terminal, Briefcase, HeartHandshake, Check, ChevronRight, Zap } from 'lucide-react';
+import { Terminal, Briefcase, HeartHandshake, Globe, Check, ChevronRight, ExternalLink, Zap } from 'lucide-react';
 import { SERVICES_DATA } from '../data/portfolioData.ts';
 import { ScrollReveal } from './ScrollReveal.tsx';
 
@@ -14,6 +14,8 @@ export const Services: React.FC = () => {
         return <Briefcase className="w-5 h-5 text-brand-blue" />;
       case 'HeartHandshake':
         return <HeartHandshake className="w-5 h-5 text-brand-blue" />;
+      case 'Globe':
+        return <Globe className="w-5 h-5 text-brand-blue" />;
       default:
         return <Zap className="w-5 h-5 text-brand-blue" />;
     }
@@ -40,13 +42,13 @@ export const Services: React.FC = () => {
           <h2 className="text-4xl md:text-6xl font-normal tracking-tight text-text-primary mb-3">
             Engineered <span className="font-display italic">services</span>
           </h2>
-          <p className="text-sm md:text-base text-muted max-w-xl">
-            A cohesive triad of technical IT systems, disciplined executive administration, and empathetic client retention systems.
+          <p className="text-sm md:text-base text-muted max-w-2xl">
+            Four integrated disciplines spanning technical IT systems, disciplined executive administration, empathetic client care, and AI vibe-coded website creation.
           </p>
         </ScrollReveal>
 
-        {/* 3 Service Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* 4 Service Pillars Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {SERVICES_DATA.map((service, index) => {
             const isExpanded = selectedService === service.id;
             return (
@@ -112,7 +114,7 @@ export const Services: React.FC = () => {
                 </div>
 
                 {/* Bottom Controls */}
-                <div className="pt-4 border-t border-stroke flex items-center justify-between gap-2 mt-4">
+                <div className="pt-4 border-t border-stroke flex flex-wrap items-center justify-between gap-2 mt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedService(isExpanded ? null : service.id)}
@@ -121,14 +123,27 @@ export const Services: React.FC = () => {
                     {isExpanded ? 'Hide Deliverables' : 'View Deliverables'}
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={handleSelectService}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-bg border border-stroke text-text-primary hover:border-brand-blue transition-colors whitespace-nowrap"
-                  >
-                    <span>Engage</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {service.externalUrl && (
+                      <a
+                        href={service.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-text-primary text-bg hover:opacity-90 transition-opacity whitespace-nowrap"
+                      >
+                        <span>{service.externalLabel || 'Visit Studio'}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleSelectService}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-bg border border-stroke text-text-primary hover:border-brand-blue transition-colors whitespace-nowrap"
+                    >
+                      <span>Engage</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               </div>
               </ScrollReveal>

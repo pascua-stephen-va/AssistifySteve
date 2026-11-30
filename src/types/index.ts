@@ -9,6 +9,8 @@ export interface ServiceItem {
   scope: string[];
   deliverables: string[];
   icon: string;
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 export interface PortfolioItem {
@@ -47,14 +49,23 @@ export interface ExplorationItem {
 
 export interface ToolItem {
   name: string;
-  category: 'AI & Copilots' | 'Cloud Workspaces' | 'Work Management' | 'CRM & Communications';
+  category:
+    | 'AI & Copilots'
+    | 'Vibe Coding & Dev'
+    | 'Cloud Workspaces'
+    | 'Work Management'
+    | 'CRM & Communications';
   description: string;
   featuredInWorkflow: string;
   proficiencyLevel: string;
 }
 
 export interface RecommendationResult {
-  primaryTier: 'IT Support & Systems Management' | 'Administrative & Operations Support' | 'Customer & Client Care';
+  primaryTier:
+    | 'IT Support & Systems Management'
+    | 'Administrative & Operations Support'
+    | 'Customer & Client Care'
+    | 'AI Vibe Coding & Website Creation';
   tierTag: string;
   matchScore: number;
   executiveSummary: string;
