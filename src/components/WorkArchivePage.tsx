@@ -13,6 +13,8 @@ const WORK_CATEGORIES = [
   'Technical Education & Skills Lab',
   'Generative AI & Prompt Engineering',
   'Web Design & AI Vibe Coding',
+  'Typing & Hardware Diagnostics',
+  'Billing & Trainer Portals',
 ];
 
 export const WorkArchivePage: React.FC = () => {

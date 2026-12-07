@@ -28,9 +28,9 @@ export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
   {
     id: 'sec-work',
     label: 'Featured Work',
-    description: 'Engineered systems, WebVibe Studio, TaskAdjust, TaskScript, TaskPulse & AI tools',
+    description: 'Engineered systems: TaskAdjust, TaskScript, TaskPulse, Data Analytics 101, WebVibe Studio, KineticType & VibeBill',
     group: 'Sections',
-    keywords: ['projects', 'portfolio', 'systems', 'webvibe', 'website', 'taskadjust', 'taskscript', 'taskpulse', 'analytics'],
+    keywords: ['projects', 'portfolio', 'systems', 'webvibe', 'website', 'taskadjust', 'taskscript', 'taskpulse', 'analytics', 'kinetictype', 'typing', 'vibebill', 'billing'],
     actionType: 'section',
     target: 'work',
     shortcut: '2',

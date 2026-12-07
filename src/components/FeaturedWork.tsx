@@ -22,6 +22,8 @@ const WORK_CATEGORIES = [
   'Technical Education & Skills Lab',
   'Generative AI & Prompt Engineering',
   'Web Design & AI Vibe Coding',
+  'Typing & Hardware Diagnostics',
+  'Billing & Trainer Portals',
 ];
 
 const SHORT_CATEGORY_LABELS: Record<string, string> = {
@@ -32,6 +34,8 @@ const SHORT_CATEGORY_LABELS: Record<string, string> = {
   'Technical Education & Skills Lab': 'Education',
   'Generative AI & Prompt Engineering': 'Generative AI',
   'Web Design & AI Vibe Coding': 'Web & Vibe Coding',
+  'Typing & Hardware Diagnostics': 'Typing & Diagnostics',
+  'Billing & Trainer Portals': 'Billing & SOA',
 };
 
 export const FeaturedWork: React.FC = () => {
@@ -166,7 +170,7 @@ export const FeaturedWork: React.FC = () => {
                 exit={
                   prefersReducedMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, scale: 0.94, y: -10 }
+                    : { opacity: 0, scale: 0.96, transition: { duration: 0.18 } }
                 }
                 transition={{
                   layout: { type: 'spring', stiffness: 340, damping: 32 },
@@ -213,7 +217,7 @@ export const FeaturedWork: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-3xl bg-surface border border-stroke p-6 sm:p-8 shadow-2xl text-text-primary"
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface border border-stroke p-6 sm:p-8 shadow-2xl text-text-primary"
           >
             <div className="flex items-start justify-between pb-5 border-b border-stroke">
               <div>
