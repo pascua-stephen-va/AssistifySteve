@@ -2,6 +2,7 @@ import { PortfolioItem, ServiceItem, ToolItem } from '../types/index.ts';
 
 export const BRAND_DATA = {
   name: 'AssistifySteve',
+  fullName: 'Stephen Pascua',
   title: 'IT, Admin VA & AI Vibe Coding Website Builder',
   credibilityAnchor: 'TESDA Virtual Assistant Services Level III Coach / Trainer',
   tagline: 'Simplify. Organize. Automate. Assistified.',
@@ -119,6 +120,7 @@ export const SERVICES_DATA: ServiceItem[] = [
 export const FEATURED_WORK: PortfolioItem[] = [
   {
     id: 'task-adjust',
+    slug: 'task-adjust',
     step: '01',
     title: 'TaskAdjust',
     url: 'https://taskadjust.webvi.be/',
@@ -126,6 +128,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'Internal financial engine to calculate contract cancellations, retainer prorations, client refunds, and billable overtime with automated invoice and spreadsheet exports.',
     category: 'Enterprise Calculations & Audits',
+    role: 'System Architect & Developer',
+    timeline: 'Production · Live App',
+    stackTags: ['React', 'TypeScript', 'Financial Logic', 'CSV/Invoice Export'],
+    problem:
+      'Manual spreadsheet prorations for mid-cycle cancellations, overtime adjustments, and client refunds often caused billing discrepancies and slow finance sign-offs.',
+    solution:
+      'Engineered a deterministic browser-based financial engine with rule-validated proration math, transparent breakdown tables, and one-click invoice and spreadsheet exports.',
+    outcome:
+      'Eliminated calculation errors across client billing adjustments and cut finance audit preparation time down to seconds.',
     accent: 'from-blue-600 to-indigo-600',
     accentBorder: 'hover:border-blue-500/50',
     capabilities: [
@@ -139,6 +150,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'task-script',
+    slug: 'task-script',
     step: '02',
     title: 'TaskScript',
     url: 'https://taskscript.webvi.be/',
@@ -146,6 +158,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'Centralized prompt and SOP repository giving virtual assistants and project managers 1-click access to standardized AI workflows across every department.',
     category: 'AI Workflow & SOP Automation',
+    role: 'Workflow Designer & Builder',
+    timeline: 'Production · Live App',
+    stackTags: ['React', 'TypeScript', 'Prompt Engineering', 'SOP Architecture'],
+    problem:
+      'Distributed virtual assistants and project managers stored high-performing AI prompts across scattered docs, leading to inconsistent output quality.',
+    solution:
+      'Built a centralized, searchable repository organizing vetted prompts and living SOPs by department with instant copy-and-launch workflow cards.',
+    outcome:
+      'Standardized AI execution across operations, admin, and client care while shortening new-hire onboarding ramp time.',
     accent: 'from-indigo-600 to-purple-600',
     accentBorder: 'hover:border-indigo-500/50',
     capabilities: [
@@ -159,6 +180,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'task-pulse',
+    slug: 'task-pulse',
     step: '03',
     title: 'TaskPulse',
     url: 'https://taskpulse.webvi.be/',
@@ -166,6 +188,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'Client health tracker and touchpoint automation hub designed to monitor check-in cadences, flag overdue accounts, and generate tailored Gmail drafts directly from Sheets.',
     category: 'Retention & Client Cadence',
+    role: 'Operations & Automation Engineer',
+    timeline: 'Production · Live App',
+    stackTags: ['React', 'Google Sheets', 'Gmail Automation', 'Retention Ops'],
+    problem:
+      'High-touch account teams lacked real-time visibility into overdue check-ins, risking silent client churn when follow-up cadences slipped.',
+    solution:
+      'Created a client health dashboard synced with Google Sheets that automatically flags overdue touchpoints and composes tailored Gmail drafts on demand.',
+    outcome:
+      'Kept active client rosters on predictable outreach cadences and saved hours of repetitive follow-up drafting each week.',
     accent: 'from-cyan-500 to-violet-600',
     accentBorder: 'hover:border-cyan-500/50',
     capabilities: [
@@ -179,6 +210,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'da-101',
+    slug: 'da-101',
     step: '04',
     title: 'Data Analytics 101',
     url: 'https://data-analytics-101.webvi.be/',
@@ -186,6 +218,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'Data Analytics 101 is an interactive, web laboratory for mastering spreadsheet transformation and SQL fundamentals through four hands-on modules—featuring a live in-browser Excel engine with real-time Bar/Pie chart visualization, interactive SQL query labs, per-account cloud progress sync, verifiable PDF/PNG module result reports, and an Instructor Access Control panel.',
     category: 'Technical Education & Skills Lab',
+    role: 'Curriculum & Platform Engineer',
+    timeline: 'Production · Live Lab',
+    stackTags: ['React', 'In-Browser SQL', 'Spreadsheet Engine', 'PDF/PNG Reports'],
+    problem:
+      'Learners transitioning into technical VA and analytics roles needed hands-on spreadsheet and SQL practice without complex local database installs.',
+    solution:
+      'Engineered an all-in-browser laboratory with four progressive modules, a live Excel formula and chart sandbox, interactive SQL execution, cloud progress sync, and verifiable completion reports.',
+    outcome:
+      'Enabled trainees to practice real data transformations immediately in the browser while giving instructors auditable module assessments.',
     accent: 'from-emerald-600 to-teal-600',
     accentBorder: 'hover:border-emerald-500/50',
     capabilities: [
@@ -199,6 +240,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'script-to-scene',
+    slug: 'script-to-scene',
     step: '05',
     title: 'A Script 2 Scene',
     url: 'https://script-to-scene.webvi.be/',
@@ -206,6 +248,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'Interactive studio for prompt engineering, negative prompting, 5-scene JSON structuring, video scripting, and voiceover workflows.',
     category: 'Generative AI & Prompt Engineering',
+    role: 'Product Designer & Developer',
+    timeline: 'Production · Live Studio',
+    stackTags: ['React', 'JSON Schemas', 'Video Prompts', 'Voiceover Sync'],
+    problem:
+      'Multi-scene generative video projects frequently lost visual continuity when creators wrote unstructured free-text prompts shot by shot.',
+    solution:
+      'Developed a guided studio that enforces positive and negative prompt hygiene, builds consistent 5-scene JSON payloads, and aligns voiceover timing.',
+    outcome:
+      'Turned ad-hoc AI video experimentation into repeatable storyboard exports ready for production rendering.',
     accent: 'from-fuchsia-600 to-rose-600',
     accentBorder: 'hover:border-fuchsia-500/50',
     capabilities: [
@@ -219,6 +270,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'webvibe-studio',
+    slug: 'webvibe-studio',
     step: '06',
     title: 'WebVibe Creative PH',
     url: 'https://webvi.be/',
@@ -226,6 +278,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'A boutique web design and development agency crafting high-converting digital experiences for ambitious brands worldwide.',
     category: 'Web Design & AI Vibe Coding',
+    role: 'Founder & Lead Builder',
+    timeline: 'Flagship Agency · Active',
+    stackTags: ['React', 'Tailwind CSS', 'AI Vibe Coding', 'Technical SEO'],
+    problem:
+      'Growing founders needed modern, fast-loading websites without slow agency timelines or bloated page builders that hurt Core Web Vitals.',
+    solution:
+      'Launched WebVibe Creative PH to combine strategy-led visual design, AI vibe-coded prototyping, clean React builds, and ongoing website care.',
+    outcome:
+      'Delivered conversion-ready websites and custom web applications with crisp responsive polish and clear client handoffs.',
     accent: 'from-violet-600 to-indigo-600',
     accentBorder: 'hover:border-violet-500/50',
     capabilities: [
@@ -239,6 +300,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'kinetic-type',
+    slug: 'kinetic-type',
     step: '07',
     title: 'KineticType',
     url: 'https://kinetictype.webvi.be/',
@@ -246,6 +308,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'A high-precision typing speed benchmark, blind typing arena, and 109-key mechanical keyboard diagnostic tester with live telemetry, switch audio, and downloadable history.',
     category: 'Typing & Hardware Diagnostics',
+    role: 'Creator & Frontend Engineer',
+    timeline: 'Production · Live App',
+    stackTags: ['React', 'Web Audio API', 'Key Telemetry', '109-Key Matrix'],
+    problem:
+      'Standard typing tests lacked full 109-key mechanical hardware diagnostics, acoustic switch feedback, and blind-typing practice in one responsive tool.',
+    solution:
+      'Built KineticType with sub-millisecond keystroke telemetry, synthesized mechanical switch audio, a blind typing arena, and downloadable session history logs.',
+    outcome:
+      'Gave keyboard enthusiasts, VAs, and QA testers a unified suite to verify every physical switch and benchmark typing cadence.',
     accent: 'from-sky-500 to-blue-600',
     accentBorder: 'hover:border-sky-500/50',
     capabilities: [
@@ -259,6 +330,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   },
   {
     id: 'vibe-bill',
+    slug: 'vibe-bill',
     step: '08',
     title: 'VibeBill',
     url: 'https://billing.webvi.be/',
@@ -266,6 +338,15 @@ export const FEATURED_WORK: PortfolioItem[] = [
     summary:
       'Fast, print-ready billing and Statement of Account portal for VA Level III trainers—with split-tranche tracking, multi-batch cohorts, EWT calculation, tax-free reimbursements, and QR Ph remittance.',
     category: 'Billing & Trainer Portals',
+    role: 'Product Architect & Developer',
+    timeline: 'Production · Live Portal',
+    stackTags: ['React', 'Print/PDF SOA', 'EWT Tax Engine', 'QR Ph'],
+    problem:
+      'TESDA VA Level III trainers managing multiple cohort batches had to assemble split-tranche Statements of Account, withholding tax, and reimbursements manually.',
+    solution:
+      'Designed VibeBill to compute split-tranche payouts, Expanded Withholding Tax (EWT), and tax-free reimbursements alongside print-ready SOAs and QR Ph remittance.',
+    outcome:
+      'Turned multi-batch trainer invoicing into an instant, print-ready workflow with accurate tax deductions and faster settlement.',
     accent: 'from-blue-500 to-cyan-600',
     accentBorder: 'hover:border-cyan-500/50',
     capabilities: [
@@ -278,6 +359,118 @@ export const FEATURED_WORK: PortfolioItem[] = [
       'Print-ready billing & SOA portal with split-tranche tracking, batch cohorts, EWT & QR Ph remittance',
   },
 ];
+
+export const WORK_CATEGORIES: string[] = [
+  'All',
+  ...Array.from(new Set(FEATURED_WORK.map((item) => item.category))),
+];
+
+export const SHORT_CATEGORY_LABELS: Record<string, string> = {
+  All: 'All Systems',
+  'Enterprise Calculations & Audits': 'Financial Engine',
+  'AI Workflow & SOP Automation': 'AI & SOPs',
+  'Retention & Client Cadence': 'Client Retention',
+  'Technical Education & Skills Lab': 'Analytics Lab',
+  'Generative AI & Prompt Engineering': 'Video Prompts',
+  'Web Design & AI Vibe Coding': 'Web Design',
+  'Typing & Hardware Diagnostics': 'Keyboard Lab',
+  'Billing & Trainer Portals': 'Billing Portal',
+};
+
+export const CREDIBILITY_STATS = [
+  {
+    value: '10+',
+    label: 'Years Experience',
+    detail: 'IT Systems, Executive Operations & Web Engineering',
+  },
+  {
+    value: '95+',
+    label: 'Workflows & Sites Built',
+    detail: 'Custom SOP hubs, operational tools & WebVibe launches',
+  },
+  {
+    value: '99.4%',
+    label: 'Resolution SLA',
+    detail: 'Consistent turnaround across global business hours',
+  },
+];
+
+export const EXPERIENCE_PILLARS = [
+  {
+    id: 'it-systems',
+    subtitle: 'Technical Rigor',
+    title: 'IT & Cloud Governance',
+    description:
+      'Microsoft 365 & Google Workspace tenant administration, RBAC access controls, MFA enforcement, and zero-trust offboarding runbooks.',
+  },
+  {
+    id: 'exec-ops',
+    subtitle: 'Executive Support',
+    title: 'Structured Systems First',
+    description:
+      'Proactive calendar defense, Inbox Zero SLA filtering, travel logistics, and living Notion/Loop SOP repositories.',
+  },
+  {
+    id: 'web-vibe',
+    subtitle: 'WebVibe Creative PH',
+    title: 'AI Vibe Coding & Web Builds',
+    description:
+      'Strategy-led website builds, rapid UX refreshes, and custom interactive React applications engineered for fast launches.',
+  },
+  {
+    id: 'tesda-coach',
+    subtitle: 'National Competency',
+    title: 'TESDA Level III Coaching',
+    description:
+      'Certified Virtual Assistant Services Level III Coach / Trainer upskilling remote teams with trainer-grade documentation.',
+  },
+];
+
+export const WORKFLOW_PROCESS = [
+  {
+    step: '01',
+    title: 'Operational Audit',
+    detail:
+      'Map existing tools, tenant permissions, inbox bottlenecks, or website conversion gaps before writing code or SOPs.',
+  },
+  {
+    step: '02',
+    title: 'System Architecture',
+    detail:
+      'Design deterministic workflows, clear role boundaries, and high-contrast wireframes tailored to your team.',
+  },
+  {
+    step: '03',
+    title: 'Build & Automate',
+    detail:
+      'Ship internal calculators, prompt repositories, CRM cadences, or responsive React web builds with tight QA checks.',
+  },
+  {
+    step: '04',
+    title: 'Documented Handoff',
+    detail:
+      'Deliver living playbooks, walkthrough guides, and trainer-grade onboarding so every system scales cleanly.',
+  },
+];
+
+export function getProjectBySlug(slug?: string): PortfolioItem | undefined {
+  if (!slug) return undefined;
+  return FEATURED_WORK.find((item) => item.slug === slug || item.id === slug);
+}
+
+export function getAdjacentProjects(slug: string): {
+  prev: PortfolioItem | null;
+  next: PortfolioItem | null;
+} {
+  const index = FEATURED_WORK.findIndex((item) => item.slug === slug || item.id === slug);
+  if (index === -1) {
+    return { prev: null, next: null };
+  }
+  return {
+    prev: index > 0 ? FEATURED_WORK[index - 1] : null,
+    next: index < FEATURED_WORK.length - 1 ? FEATURED_WORK[index + 1] : null,
+  };
+}
 
 export const TOOLS_DATA: ToolItem[] = [
   {

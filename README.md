@@ -57,7 +57,7 @@ Personal portfolio website for **Stephen Pascua (AssistifySteve)** — IT & Admi
 ### Installation & Local Development
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 npm run dev
 ```
 

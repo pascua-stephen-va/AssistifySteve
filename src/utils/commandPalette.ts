@@ -1,7 +1,7 @@
-import { BRAND_DATA } from '../data/portfolioData.ts';
+import { BRAND_DATA, FEATURED_WORK } from '../data/portfolioData.ts';
 
-export type CommandGroup = 'Sections' | 'Pages' | 'Quick Actions';
-export type CommandActionType = 'section' | 'route' | 'copy-email' | 'external';
+export type CommandGroup = 'Pages' | 'Case Studies' | 'Quick Actions';
+export type CommandActionType = 'route' | 'copy-email' | 'external';
 
 export interface CommandPaletteItem {
   id: string;
@@ -14,104 +14,81 @@ export interface CommandPaletteItem {
   shortcut?: string;
 }
 
+const CASE_STUDY_ITEMS: CommandPaletteItem[] = FEATURED_WORK.map((project) => ({
+  id: `case-${project.slug}`,
+  label: project.title,
+  description: `${project.badge} · ${project.summary}`,
+  group: 'Case Studies',
+  keywords: [
+    project.slug,
+    project.category.toLowerCase(),
+    project.badge.toLowerCase(),
+    ...project.stackTags.map((tag) => tag.toLowerCase()),
+  ],
+  actionType: 'route',
+  target: `/work/${project.slug}`,
+}));
+
 export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
   {
-    id: 'sec-home',
+    id: 'page-home',
     label: 'Home',
-    description: 'Hero overview and introduction',
-    group: 'Sections',
-    keywords: ['hero', 'top', 'start', 'stephen', 'pascua', 'intro'],
-    actionType: 'section',
-    target: 'hero',
+    description: 'Overview, credibility stats, featured systems & toolchain preview',
+    group: 'Pages',
+    keywords: ['hero', 'landing', 'start', 'stephen', 'pascua', 'intro'],
+    actionType: 'route',
+    target: '/',
     shortcut: '1',
   },
   {
-    id: 'sec-work',
-    label: 'Featured Work',
-    description: 'Engineered systems: TaskAdjust, TaskScript, TaskPulse, Data Analytics 101, WebVibe Creative PH, KineticType & VibeBill',
-    group: 'Sections',
-    keywords: ['projects', 'portfolio', 'systems', 'webvibe', 'website', 'taskadjust', 'taskscript', 'taskpulse', 'analytics', 'kinetictype', 'typing', 'vibebill', 'billing'],
-    actionType: 'section',
-    target: 'work',
+    id: 'page-work',
+    label: 'Work & Case Studies',
+    description: 'Filterable archive of all 8 proprietary engines, AI labs & websites',
+    group: 'Pages',
+    keywords: ['projects', 'portfolio', 'archive', 'systems', 'case studies'],
+    actionType: 'route',
+    target: '/work',
     shortcut: '2',
   },
   {
-    id: 'sec-services',
-    label: 'Engineered Services',
-    description: 'IT Support, Executive Administration, Client Care & AI Vibe Coding Websites',
-    group: 'Sections',
-    keywords: ['capabilities', 'it', 'admin', 'operations', 'customer', 'care', 'website', 'vibe coding', 'webvibe', 'offerings'],
-    actionType: 'section',
-    target: 'services',
+    id: 'page-services',
+    label: 'Services & Fit Matcher',
+    description: 'IT Support, Executive Admin, Client Care, WebVibe Creative PH & Solution Matcher',
+    group: 'Pages',
+    keywords: ['capabilities', 'it', 'admin', 'operations', 'customer', 'care', 'matcher', 'recommender'],
+    actionType: 'route',
+    target: '/services',
     shortcut: '3',
   },
   {
-    id: 'sec-explorations',
-    label: 'Visual Playground',
-    description: 'Interface studies, workflow topologies, and system aesthetics',
-    group: 'Sections',
-    keywords: ['explorations', 'gallery', 'visual', 'playground', 'designs'],
-    actionType: 'section',
-    target: 'explorations',
+    id: 'page-about',
+    label: 'About & TESDA Credentials',
+    description: '10+ years experience, TESDA VA Level III Coach / Trainer & 19-tool stack',
+    group: 'Pages',
+    keywords: ['tesda', 'about', 'resume', 'bio', 'credentials', 'coach', 'trainer', 'tools', 'stack'],
+    actionType: 'route',
+    target: '/about',
     shortcut: '4',
   },
   {
-    id: 'sec-about',
-    label: 'About & Resume',
-    description: '10+ years background, TESDA Level III certification & credentials',
-    group: 'Sections',
-    keywords: ['resume', 'bio', 'credentials', 'tesda', 'coach', 'experience', 'profile'],
-    actionType: 'section',
-    target: 'about',
+    id: 'page-contact',
+    label: 'Contact & Discovery Call',
+    description: 'Book on Cal.com or send a brief via web form, WhatsApp, or Viber',
+    group: 'Pages',
+    keywords: ['contact', 'hire', 'book', 'whatsapp', 'viber', 'reach out', 'inquiry', 'brief'],
+    actionType: 'route',
+    target: '/contact',
     shortcut: '5',
   },
+  ...CASE_STUDY_ITEMS,
   {
-    id: 'sec-tools',
-    label: 'Tools & Tech Stack',
-    description: '19 platforms across Microsoft 365, Google Workspace, AI Vibe Coding, GitHub & Slack',
-    group: 'Sections',
-    keywords: ['stack', 'software', 'notion', 'gohighlevel', 'copilot', 'gemini', 'claude', 'slack', 'github', 'lovable', 'google ai studio', 'proficiency'],
-    actionType: 'section',
-    target: 'tools',
-    shortcut: '6',
-  },
-  {
-    id: 'sec-recommend',
-    label: 'Find Your Fit',
-    description: 'Interactive solution matcher for operational and IT bottlenecks',
-    group: 'Sections',
-    keywords: ['recommender', 'matcher', 'bottleneck', 'assessment', 'quiz', 'solution'],
-    actionType: 'section',
-    target: 'recommend',
-    shortcut: '7',
-  },
-  {
-    id: 'sec-stats',
-    label: 'Impact & SLA Metrics',
-    description: '10+ years experience, 95+ automated workflows, 99.4% resolution SLA',
-    group: 'Sections',
-    keywords: ['metrics', 'numbers', 'sla', 'stats', 'results'],
-    actionType: 'section',
-    target: 'stats',
-  },
-  {
-    id: 'sec-contact',
-    label: 'Contact & Brief Builder',
-    description: 'Send a pre-formatted brief via Email, WhatsApp, or Viber',
-    group: 'Sections',
-    keywords: ['say hi', 'hire', 'email', 'whatsapp', 'viber', 'reach out', 'inquiry'],
-    actionType: 'section',
-    target: 'contact',
-    shortcut: '8',
-  },
-  {
-    id: 'page-work-archive',
-    label: 'All Work Archive',
-    description: 'Browse the complete categorized portfolio archive page',
-    group: 'Pages',
-    keywords: ['archive', 'all projects', 'catalog', 'full work'],
-    actionType: 'route',
-    target: '/work',
+    id: 'action-book-call',
+    label: 'Book a Discovery Call',
+    description: 'Schedule a 1:1 consultation directly on Cal.com',
+    group: 'Quick Actions',
+    keywords: ['cal', 'calendar', 'booking', 'call', 'schedule', 'consultation'],
+    actionType: 'external',
+    target: BRAND_DATA.booking,
   },
   {
     id: 'action-copy-email',
@@ -127,7 +104,7 @@ export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
     label: 'Message on WhatsApp',
     description: `Direct chat (${BRAND_DATA.displayPhone})`,
     group: 'Quick Actions',
-    keywords: ['chat', 'phone', 'whatsapp', 'call'],
+    keywords: ['chat', 'phone', 'whatsapp', 'message'],
     actionType: 'external',
     target: BRAND_DATA.whatsapp,
   },
@@ -136,7 +113,7 @@ export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
     label: 'Visit WebVibe Creative PH',
     description: 'AI Vibe Coding & Website Creation (webvi.be)',
     group: 'Quick Actions',
-    keywords: ['webvibe', 'webvibe creative ph', 'webvi.be', 'website', 'vibe coding', 'creative', 'studio', 'design'],
+    keywords: ['webvibe', 'webvibe creative ph', 'webvi.be', 'website', 'vibe coding', 'design'],
     actionType: 'external',
     target: BRAND_DATA.studioUrl,
   },
@@ -145,13 +122,13 @@ export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
     label: 'View Upwork Profile',
     description: 'Open Stephen Pascua on Upwork',
     group: 'Quick Actions',
-    keywords: ['freelance', 'upwork', 'reviews', 'hire'],
+    keywords: ['freelance', 'upwork', 'reviews', 'profile'],
     actionType: 'external',
     target: BRAND_DATA.social.upwork,
   },
 ];
 
-const GROUP_ORDER: CommandGroup[] = ['Sections', 'Pages', 'Quick Actions'];
+const GROUP_ORDER: CommandGroup[] = ['Pages', 'Case Studies', 'Quick Actions'];
 
 function scoreCommandItem(item: CommandPaletteItem, tokens: string[]): number {
   const label = item.label.toLowerCase();
