@@ -12,9 +12,14 @@ import { resolvePageMeta } from '../utils/navigation.ts';
 
 export const SiteLayout: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const isHome = location.pathname === '/' || location.pathname === '';
+
+  const handleLoadingComplete = useCallback(() => {
+    setIntroReady(true);
+  }, []);
 
   const openCommandPalette = useCallback(() => {
     setCommandPaletteOpen(true);
@@ -53,7 +58,7 @@ export const SiteLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex flex-col">
-      <LoadingScreen />
+      <LoadingScreen onComplete={handleLoadingComplete} />
 
       {/* HashRouter-safe Skip to Main Content Link */}
       <a
@@ -78,7 +83,7 @@ export const SiteLayout: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Outlet />
+          <Outlet context={{ introReady }} />
         </motion.div>
       </main>
 
