@@ -114,7 +114,7 @@ export function analyzeWorkflowNeeds(input: string): RecommendationResult {
 
   if (webScore > 0 && webScore >= itScore && webScore >= adminScore && webScore >= clientScore) {
     primaryTier = 'AI Vibe Coding & Website Creation';
-    tierTag = 'WebVibe Studio';
+    tierTag = 'WebVibe Creative PH';
   } else if (itScore > adminScore && itScore >= clientScore) {
     primaryTier = 'IT Support & Systems Management';
     tierTag = 'Technical Rigor';
@@ -128,7 +128,7 @@ export function analyzeWorkflowNeeds(input: string): RecommendationResult {
 
   const toolsSet = new Set<string>();
   if (primaryTier === 'AI Vibe Coding & Website Creation') {
-    toolsSet.add('WebVibe Studio');
+    toolsSet.add('WebVibe Creative PH');
     toolsSet.add('Gemini');
     toolsSet.add('ChatGPT');
     toolsSet.add('Canva');
@@ -167,7 +167,7 @@ export function analyzeWorkflowNeeds(input: string): RecommendationResult {
     webScore > 0
   ) {
     matchedProject = {
-      title: 'WebVibe Studio',
+      title: 'WebVibe Creative PH',
       url: 'https://webvi.be',
       badge: '06 | Boutique Web Design & AI Vibe Coding Studio',
       reason: 'Delivers flagship website design & build, rapid 2–3 week refreshes, and ongoing website care engineered for speed and conversion.',
@@ -230,7 +230,7 @@ export function analyzeWorkflowNeeds(input: string): RecommendationResult {
   let roadmap: RecommendationResult['actionRoadmap'] = [];
 
   if (primaryTier === 'AI Vibe Coding & Website Creation') {
-    executiveSummary = `Your goal calls for a strategy-led digital presence or custom interactive web app. Through WebVibe Studio, Steve combines AI vibe coding with production React engineering to deliver fast, high-conversion websites, rapid refreshes, and ongoing site care without agency bloat.`;
+    executiveSummary = `Your goal calls for a strategy-led digital presence or custom interactive web app. Through WebVibe Creative PH, Steve combines AI vibe coding with production React engineering to deliver fast, high-conversion websites, rapid refreshes, and ongoing site care without agency bloat.`;
     roadmap = [
       { step: 'Phase 01', phase: 'Strategy & Positioning', deliverable: 'Creative brief, audience positioning, sitemap architecture, and fixed-scope launch plan.' },
       { step: 'Phase 02', phase: 'Design & AI Vibe Coding', deliverable: 'Custom responsive visual system, interactive prototypes, and modern React engineering reviewed on live staging URLs.' },

@@ -5,18 +5,23 @@ import {
   filterCommandItems,
   getNextCommandIndex,
   groupCommandItems,
-} from './commandPalette';
+} from './commandPalette.ts';
 
-test('COMMAND_PALETTE_ITEMS includes active portfolio sections and excludes Journal', () => {
+test('COMMAND_PALETTE_ITEMS includes all pages, all 8 case studies, and quick actions without dead Journal entries', () => {
   const ids = COMMAND_PALETTE_ITEMS.map((item) => item.id);
-  assert.ok(ids.includes('sec-home'));
-  assert.ok(ids.includes('sec-work'));
-  assert.ok(ids.includes('sec-services'));
-  assert.ok(ids.includes('sec-explorations'));
-  assert.ok(ids.includes('sec-about'));
-  assert.ok(ids.includes('sec-tools'));
-  assert.ok(ids.includes('sec-recommend'));
-  assert.ok(ids.includes('sec-contact'));
+  assert.ok(ids.includes('page-home'));
+  assert.ok(ids.includes('page-work'));
+  assert.ok(ids.includes('page-services'));
+  assert.ok(ids.includes('page-about'));
+  assert.ok(ids.includes('page-contact'));
+
+  assert.ok(ids.includes('case-task-adjust'));
+  assert.ok(ids.includes('case-kinetic-type'));
+  assert.ok(ids.includes('case-vibe-bill'));
+  assert.ok(ids.includes('action-book-call'));
+  assert.ok(ids.includes('action-copy-email'));
+  assert.ok(ids.includes('action-webvibe'));
+
   assert.equal(
     COMMAND_PALETTE_ITEMS.some((item) => /journal|recent thoughts/i.test(`${item.label} ${item.description}`)),
     false
@@ -29,11 +34,11 @@ test('filterCommandItems returns all items for empty or whitespace queries', () 
 });
 
 test('filterCommandItems matches by label, keyword, and multi-token queries with label priority', () => {
-  const toolsMatches = filterCommandItems(COMMAND_PALETTE_ITEMS, 'tools');
-  assert.equal(toolsMatches[0]?.id, 'sec-tools');
+  const workMatches = filterCommandItems(COMMAND_PALETTE_ITEMS, 'kinetictype');
+  assert.equal(workMatches[0]?.id, 'case-kinetic-type');
 
   const tesdaMatches = filterCommandItems(COMMAND_PALETTE_ITEMS, 'tesda');
-  assert.equal(tesdaMatches[0]?.id, 'sec-about');
+  assert.equal(tesdaMatches[0]?.id, 'page-about');
 
   const multiToken = filterCommandItems(COMMAND_PALETTE_ITEMS, 'copy email');
   assert.equal(multiToken.length, 1);
@@ -46,7 +51,13 @@ test('filterCommandItems matches by label, keyword, and multi-token queries with
   assert.equal(noMatches.length, 0);
 });
 
-test('groupCommandItems preserves group ordering and omits empty groups', () => {
+test('groupCommandItems preserves group ordering (Pages, Case Studies, Quick Actions) and omits empty groups', () => {
+  const groupedAll = groupCommandItems(COMMAND_PALETTE_ITEMS);
+  assert.deepEqual(
+    groupedAll.map((g) => g.group),
+    ['Pages', 'Case Studies', 'Quick Actions']
+  );
+
   const onlyActions = COMMAND_PALETTE_ITEMS.filter((item) => item.group === 'Quick Actions');
   const grouped = groupCommandItems(onlyActions);
   assert.equal(grouped.length, 1);

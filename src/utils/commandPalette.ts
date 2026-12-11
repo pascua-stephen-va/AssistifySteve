@@ -28,7 +28,7 @@ export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
   {
     id: 'sec-work',
     label: 'Featured Work',
-    description: 'Engineered systems: TaskAdjust, TaskScript, TaskPulse, Data Analytics 101, WebVibe Studio, KineticType & VibeBill',
+    description: 'Engineered systems: TaskAdjust, TaskScript, TaskPulse, Data Analytics 101, WebVibe Creative PH, KineticType & VibeBill',
     group: 'Sections',
     keywords: ['projects', 'portfolio', 'systems', 'webvibe', 'website', 'taskadjust', 'taskscript', 'taskpulse', 'analytics', 'kinetictype', 'typing', 'vibebill', 'billing'],
     actionType: 'section',
@@ -133,10 +133,10 @@ export const COMMAND_PALETTE_ITEMS: CommandPaletteItem[] = [
   },
   {
     id: 'action-webvibe',
-    label: 'Visit WebVibe Studio',
+    label: 'Visit WebVibe Creative PH',
     description: 'AI Vibe Coding & Website Creation (webvi.be)',
     group: 'Quick Actions',
-    keywords: ['webvibe', 'webvi.be', 'website', 'vibe coding', 'studio', 'design'],
+    keywords: ['webvibe', 'webvibe creative ph', 'webvi.be', 'website', 'vibe coding', 'creative', 'studio', 'design'],
     actionType: 'external',
     target: BRAND_DATA.studioUrl,
   },

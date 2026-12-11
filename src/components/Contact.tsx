@@ -208,7 +208,7 @@ export const Contact: React.FC = () => {
   };
 
   const socialLinks = [
-    { name: 'WebVibe Studio', url: BRAND_DATA.studioUrl },
+    { name: 'WebVibe Creative PH', url: BRAND_DATA.studioUrl },
     { name: 'Upwork', url: BRAND_DATA.social.upwork },
     { name: 'LinkedIn', url: BRAND_DATA.social.linkedin },
     { name: 'Facebook', url: BRAND_DATA.social.facebook },

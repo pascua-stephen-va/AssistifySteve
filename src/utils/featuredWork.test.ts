@@ -12,7 +12,7 @@ test('FEATURED_WORK includes all 8 systems with valid URLs and unique steps', ()
     'TaskPulse',
     'Data Analytics 101',
     'A Script 2 Scene',
-    'WebVibe Studio',
+    'WebVibe Creative PH',
     'KineticType',
     'VibeBill',
   ]);
@@ -23,7 +23,7 @@ test('FEATURED_WORK includes all 8 systems with valid URLs and unique steps', ()
     'TaskPulse': 'https://taskpulse.webvi.be/',
     'Data Analytics 101': 'https://data-analytics-101.webvi.be/',
     'A Script 2 Scene': 'https://script-to-scene.webvi.be/',
-    'WebVibe Studio': 'https://webvi.be/',
+    'WebVibe Creative PH': 'https://webvi.be/',
     'KineticType': 'https://kinetictype.webvi.be/',
     'VibeBill': 'https://billing.webvi.be/',
   };

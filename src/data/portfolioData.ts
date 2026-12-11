@@ -18,8 +18,8 @@ export const BRAND_DATA = {
   social: {
     upwork: 'https://www.upwork.com/freelancers/~010762ea62e477008c',
     linkedin: 'https://www.linkedin.com/in/assistifysteveph',
-    facebook: 'https://www.facebook.com/Assistify.Steve.PH',
-    instagram: 'https://www.instagram.com/assistify.steve.ph/',
+    facebook: 'https://www.facebook.com/AssistifyStevePH',
+    instagram: 'https://www.instagram.com/assistifysteveph/',
   },
 };
 
@@ -93,10 +93,10 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'web-vibe-coding',
     title: 'AI Vibe Coding & Website Creation',
-    tag: 'WebVibe Studio',
+    tag: 'WebVibe Creative PH',
     tagColor: 'bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300 border-violet-200 dark:border-violet-800',
     summary:
-      'Strategy-led website design, AI vibe coding, and modern web engineering through WebVibe Studio—building fast, conversion-focused websites and interactive web apps.',
+      'Strategy-led website design, AI vibe coding, and modern web engineering through WebVibe Creative PH—building fast, conversion-focused websites and interactive web apps.',
     scope: [
       'Website Design & Build: flagship marketing sites, storefronts, and custom React platforms (4–6 weeks)',
       'AI Vibe Coding & Rapid Prototyping: transforming concepts and internal workflows into live web applications',
@@ -112,7 +112,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     icon: 'Globe',
     externalUrl: 'https://webvi.be',
-    externalLabel: 'Visit WebVibe Studio',
+    externalLabel: 'Visit WebVibe Creative PH',
   },
 ];
 
@@ -220,7 +220,7 @@ export const FEATURED_WORK: PortfolioItem[] = [
   {
     id: 'webvibe-studio',
     step: '06',
-    title: 'WebVibe Studio',
+    title: 'WebVibe Creative PH',
     url: 'https://webvi.be/',
     badge: 'Boutique Web Design & Development Agency',
     summary:

@@ -3,10 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
-  --font-accent: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-bg: hsl(var(--bg));
   --color-surface: hsl(var(--surface));
@@ -23,30 +23,21 @@
     --bg: 0 0% 4%;
     --surface: 0 0% 8%;
     --text: 0 0% 96%;
-    --muted: 0 0% 53%;
-    --stroke: 0 0% 12%;
+    --muted: 0 0% 56%;
+    --stroke: 0 0% 13%;
     --accent: 0 0% 96%;
     --brand-blue: 213 36% 52%;
     --brand-light: 213 25% 90%;
 
-    --font-body: "Inter", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     --font-display: "Instrument Serif", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   }
 
   html {
     background-color: hsl(var(--bg));
     color: hsl(var(--text));
     color-scheme: dark;
-  }
-
-  html.portfolio-snap-enabled {
-    scroll-snap-type: y proximity;
-  }
-
-  [data-snap-container="true"] > section,
-  [data-snap-container="true"] > footer {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
   }
 
   body {
@@ -128,10 +119,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.portfolio-snap-enabled {
-    scroll-snap-type: none;
-  }
-
   .animate-scroll-down,
   .animate-role-fade-in,
   .animate-gradient-shift,

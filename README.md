@@ -2,12 +2,12 @@
 
 > *Simplify. Organize. Automate. Assistified.*
 
-Personal portfolio website for **Stephen Pascua (AssistifySteve)** — IT & Administrative Virtual Assistant, AI Vibe Coding & Website Builder ([WebVibe Studio](https://webvi.be)), Operations Architect, and TESDA Virtual Assistant Services Level III Coach / Trainer.
+Personal portfolio website for **Stephen Pascua (AssistifySteve)** — IT & Administrative Virtual Assistant, AI Vibe Coding & Website Builder ([WebVibe Creative PH](https://webvi.be)), Operations Architect, and TESDA Virtual Assistant Services Level III Coach / Trainer.
 
 ## Highlights
 
-- **Global Command Palette (`⌘K` / `Ctrl+K`)** — Keyboard-first modal for instant navigation across portfolio sections, the work archive, and quick actions (copy email, open WhatsApp, visit WebVibe Studio).
-- **Featured Systems & Archive (`#/work`)** — Showcase of engineered tools, AI workflows, and websites (*TaskAdjust*, *TaskScript*, *TaskPulse*, *Data Analytics 101*, *A Script 2 Scene*, and *WebVibe Studio*) with animated category filters and a dedicated archive route.
+- **Global Command Palette (`⌘K` / `Ctrl+K`)** — Keyboard-first modal for instant navigation across portfolio sections, the work archive, and quick actions (copy email, open WhatsApp, visit WebVibe Creative PH).
+- **Featured Systems & Archive (`#/work`)** — Showcase of engineered tools, AI workflows, and websites (*TaskAdjust*, *TaskScript*, *TaskPulse*, *Data Analytics 101*, *A Script 2 Scene*, and *WebVibe Creative PH*) with animated category filters and a dedicated archive route.
 - **Visual Playground** — GSAP `ScrollTrigger` pinned parallax showcase with keyboard-accessible lightbox previews.
 - **Tools & Stack Matrix** — Interactive 19-platform proficiency grid covering Microsoft 365, Google Workspace, AI copilots, AI vibe coding & dev builders (Google AI Studio, Lovable, GitHub, Claude), work management, and CRM/communications (including Slack) with category transitions.
 - **Client-Side Solution Matcher ("Find Your Fit")** — Algorithmic recommendation engine that maps operational bottlenecks to a service tier, recommended system, and tool stack entirely in the browser with no data stored.
@@ -93,10 +93,10 @@ Because the app uses `HashRouter` and relative `./assets/...` paths, all routes 
 
 ## Contact
 
-- **Website Creation Studio**: [WebVibe Studio (webvi.be)](https://webvi.be)
+- **Website Creation Studio**: [WebVibe Creative PH (webvi.be)](https://webvi.be)
 - **Book a Discovery Call**: [cal.com/webvibe/assistifysteve](https://cal.com/webvibe/assistifysteve)
 - **Email**: [steve@webvi.be](mailto:steve@webvi.be)
 - **LinkedIn**: [linkedin.com/in/assistifysteveph](https://www.linkedin.com/in/assistifysteveph)
 - **Upwork**: [Upwork Profile](https://www.upwork.com/freelancers/~010762ea62e477008c)
-- **Facebook**: [facebook.com/Assistify.Steve.PH](https://www.facebook.com/Assistify.Steve.PH)
-- **Instagram**: [instagram.com/assistify.steve.ph](https://www.instagram.com/assistify.steve.ph/)
+- **Facebook**: [facebook.com/AssistifyStevePH](https://www.facebook.com/AssistifyStevePH)
+- **Instagram**: [instagram.com/assistifysteveph](https://www.instagram.com/assistifysteveph/)

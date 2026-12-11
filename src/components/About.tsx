@@ -87,7 +87,7 @@ export const About: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-text-primary underline decoration-brand-blue/60 underline-offset-4 hover:text-brand-light transition-colors"
                 >
-                  WebVibe Studio
+                  WebVibe Creative PH
                 </a>
                 , every digital asset and workflow is engineered for zero-friction consistency.
               </p>
@@ -126,7 +126,7 @@ export const About: React.FC = () => {
                     <span>AI Vibe Coding &amp; Website Builder</span>
                   </div>
                   <p className="text-xs text-muted leading-relaxed max-w-lg">
-                    Crafting fast, strategy-led websites, rapid refreshes, and AI vibe-coded web applications through WebVibe Studio.
+                    Crafting fast, strategy-led websites, rapid refreshes, and AI vibe-coded web applications through WebVibe Creative PH.
                   </p>
                 </div>
                 <a

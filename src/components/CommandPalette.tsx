@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
   Briefcase,
   Check,
-  Compass,
   Copy,
   CornerDownLeft,
   FolderKanban,
@@ -14,11 +13,8 @@ import {
   Mail,
   MessageSquare,
   Search,
-  Sparkles,
   User,
-  Wrench,
   X,
-  BarChart3,
 } from 'lucide-react';
 import {
   COMMAND_PALETTE_ITEMS,
@@ -27,6 +23,7 @@ import {
   getNextCommandIndex,
   groupCommandItems,
 } from '../utils/commandPalette.ts';
+import { trapFocusKeyDown } from '../utils/focusTrap.ts';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -35,27 +32,20 @@ interface CommandPaletteProps {
 }
 
 function getItemIcon(id: string) {
+  if (id.startsWith('case-')) {
+    return <Layers className="w-4 h-4" aria-hidden="true" />;
+  }
   switch (id) {
-    case 'sec-home':
+    case 'page-home':
       return <Home className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-work':
+    case 'page-work':
       return <FolderKanban className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-services':
+    case 'page-services':
       return <Briefcase className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-explorations':
-      return <Compass className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-about':
+    case 'page-about':
       return <User className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-tools':
-      return <Wrench className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-recommend':
-      return <Sparkles className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-stats':
-      return <BarChart3 className="w-4 h-4" aria-hidden="true" />;
-    case 'sec-contact':
+    case 'page-contact':
       return <Mail className="w-4 h-4" aria-hidden="true" />;
-    case 'page-work-archive':
-      return <Layers className="w-4 h-4" aria-hidden="true" />;
     case 'action-copy-email':
       return <Copy className="w-4 h-4" aria-hidden="true" />;
     case 'action-whatsapp':
@@ -70,11 +60,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedNotice, setCopiedNotice] = useState(false);
 
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const location = useLocation();
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
 
@@ -93,7 +83,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
     [groupedSections]
   );
 
-  // Global keyboard shortcut listener: Cmd+K / Ctrl+K (plus Escape to close)
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -116,7 +105,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [isOpen, onOpen, onClose]);
 
-  // Reset search state, lock body scroll, and manage focus on open/close
   useEffect(() => {
     if (isOpen) {
       previousFocusRef.current =
@@ -144,12 +132,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
     }
   }, [isOpen]);
 
-  // Keep activeIndex in bounds when filtered list changes
   useEffect(() => {
     setActiveIndex(flatItems.length > 0 ? 0 : -1);
   }, [query, flatItems.length]);
 
-  // Keep keyboard-selected option scrolled into view
   useEffect(() => {
     if (!isOpen || activeIndex < 0) return;
     const activeItem = flatItems[activeIndex];
@@ -188,29 +174,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
         anchor.target = '_blank';
         anchor.rel = 'noopener noreferrer';
         anchor.click();
-        return;
-      }
-
-      // Section jump
-      const scrollToTarget = () => {
-        if (item.target === 'hero') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        const el = document.getElementById(item.target);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      };
-
-      if (location.pathname !== '/') {
-        navigate('/');
-        window.setTimeout(scrollToTarget, 140);
-      } else {
-        window.setTimeout(scrollToTarget, 40);
       }
     },
-    [location.pathname, navigate, onClose]
+    [navigate, onClose]
   );
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -240,22 +206,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
           id="command-palette-backdrop"
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
           onClick={onClose}
           className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-md flex items-start justify-center px-3 sm:px-4 pt-[12vh] sm:pt-[15vh] pb-6"
         >
           <motion.div
+            ref={dialogRef}
             id="command-palette-dialog"
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
+            tabIndex={-1}
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
+            exit={{ opacity: 0, scale: 0.98, y: -6 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl border border-white/12 bg-surface/95 shadow-2xl shadow-black/80 overflow-hidden flex flex-col max-h-[74vh]"
+            onKeyDown={(e) => {
+              if (e.key === 'Tab' && dialogRef.current) {
+                trapFocusKeyDown(e, dialogRef.current);
+              }
+            }}
+            className="w-full max-w-xl rounded-2xl border border-white/12 bg-surface/95 shadow-2xl shadow-black/80 overflow-hidden flex flex-col max-h-[74vh] focus:outline-none"
           >
             {/* Search Input Header */}
             <div className="shrink-0 flex items-center gap-3 px-4 py-3.5 border-b border-stroke">
@@ -266,8 +239,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Jump to a section, work archive, or quick action..."
-                aria-label="Search portfolio sections and actions"
+                placeholder="Jump to a page, case study, or quick action..."
+                aria-label="Search pages, case studies, and quick actions"
                 aria-controls="command-palette-listbox"
                 aria-activedescendant={
                   activeIndex >= 0 && flatItems[activeIndex]
@@ -310,9 +283,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
             >
               {groupedSections.length === 0 ? (
                 <div className="py-10 px-4 text-center">
-                  <p className="text-sm text-text-primary">No matching sections or actions.</p>
+                  <p className="text-sm text-text-primary">No matching pages, projects, or actions.</p>
                   <p className="text-xs text-muted mt-1">
-                    Try searching for &ldquo;Work&rdquo;, &ldquo;Services&rdquo;, &ldquo;Tools&rdquo;, or &ldquo;Contact&rdquo;.
+                    Try searching for &ldquo;Work&rdquo;, &ldquo;KineticType&rdquo;, &ldquo;Services&rdquo;, or &ldquo;Contact&rdquo;.
                   </p>
                 </div>
               ) : (

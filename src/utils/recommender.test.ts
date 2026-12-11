@@ -37,11 +37,11 @@ test('matches A Script 2 Scene for prompt engineering and storyboard queries', (
   assert.equal(result.matchedProject.url, 'https://script-to-scene.webvi.be');
 });
 
-test('recommends AI Vibe Coding & Website Creation and matches WebVibe Studio for website queries', () => {
+test('recommends AI Vibe Coding & Website Creation and matches WebVibe Creative PH for website queries', () => {
   const result = analyzeWorkflowNeeds('Launching a custom website or AI vibe-coded web app with fast SEO');
   assert.equal(result.primaryTier, 'AI Vibe Coding & Website Creation');
-  assert.equal(result.tierTag, 'WebVibe Studio');
-  assert.equal(result.matchedProject.title, 'WebVibe Studio');
+  assert.equal(result.tierTag, 'WebVibe Creative PH');
+  assert.equal(result.matchedProject.title, 'WebVibe Creative PH');
   assert.equal(result.matchedProject.url, 'https://webvi.be');
   assert.equal(result.actionRoadmap.length, 3);
 });
