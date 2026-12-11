@@ -29,7 +29,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'it-support',
     title: 'IT Support & Systems Management',
     tag: 'Technical Rigor',
-    tagColor: 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+    tagColor: 'bg-blue-950/80 text-blue-300 border-blue-800',
     summary:
       'Robust enterprise technical stewardship: cloud tenant administration, fine-grained access control, SaaS automation, and zero-trust identity policies.',
     scope: [
@@ -51,7 +51,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'admin-operations',
     title: 'Administrative & Operations Support',
     tag: 'Executive Ready',
-    tagColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+    tagColor: 'bg-emerald-950/80 text-emerald-300 border-emerald-800',
     summary:
       'High-bandwidth executive operations: proactive calendar protection, priority inbox filtering, seamless global travel logistics, and bulletproof SOP authoring.',
     scope: [
@@ -73,7 +73,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'customer-care',
     title: 'Customer & Client Care',
     tag: 'Relationship Focus',
-    tagColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+    tagColor: 'bg-amber-950/80 text-amber-300 border-amber-800',
     summary:
       'White-glove client success cadences: responsive multi-channel support, CRM pipeline discipline, empathetic escalation handling, and customer retention systems.',
     scope: [
@@ -95,7 +95,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'web-vibe-coding',
     title: 'AI Vibe Coding & Website Creation',
     tag: 'WebVibe Creative PH',
-    tagColor: 'bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300 border-violet-200 dark:border-violet-800',
+    tagColor: 'bg-violet-950/80 text-violet-300 border-violet-800',
     summary:
       'Strategy-led website design, AI vibe coding, and modern web engineering through WebVibe Creative PH—building fast, conversion-focused websites and interactive web apps.',
     scope: [

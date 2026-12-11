@@ -1,5 +1,3 @@
-export type ThemeMode = 'dark' | 'light';
-
 export interface ServiceItem {
   id: string;
   title: string;
