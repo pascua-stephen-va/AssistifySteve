@@ -7,12 +7,14 @@ import { ReadingProgressBar } from '../components/ReadingProgressBar.tsx';
 import { CommandPalette } from '../components/CommandPalette.tsx';
 import { ScrollToTopButton } from '../components/ScrollToTopButton.tsx';
 import { MagneticCursor } from '../components/MagneticCursor.tsx';
+import { LoadingScreen } from '../components/LoadingScreen.tsx';
 import { resolvePageMeta } from '../utils/navigation.ts';
 
 export const SiteLayout: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
+  const isHome = location.pathname === '/' || location.pathname === '';
 
   const openCommandPalette = useCallback(() => {
     setCommandPaletteOpen(true);
@@ -51,6 +53,8 @@ export const SiteLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-bg text-text-primary flex flex-col">
+      <LoadingScreen />
+
       {/* HashRouter-safe Skip to Main Content Link */}
       <a
         href="#main-content"
@@ -63,7 +67,11 @@ export const SiteLayout: React.FC = () => {
       <Header onOpenCommandPalette={openCommandPalette} />
       <ReadingProgressBar />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={isHome ? 'flex-1 focus:outline-none' : 'flex-1 pt-20 md:pt-24 focus:outline-none'}
+      >
         <motion.div
           key={location.pathname}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}

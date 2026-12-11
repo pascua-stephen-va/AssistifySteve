@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
 import { ArrowUpRight, Calendar, Mail } from 'lucide-react';
 import { BRAND_DATA } from '../data/portfolioData.ts';
 import { NAV_ITEMS } from '../utils/navigation.ts';
+import { HlsBackgroundVideo } from './HlsBackgroundVideo.tsx';
 import { Separator } from './ui/separator.tsx';
+
+const FOOTER_VIDEO_URL = './assets/aistudio/motionsites-background-1ed54127_db250406.mp4';
 
 const SOCIAL_LINKS = [
   { name: 'WebVibe Creative PH', url: BRAND_DATA.studioUrl },
@@ -14,9 +18,55 @@ const SOCIAL_LINKS = [
 ];
 
 export const SiteFooter: React.FC = () => {
+  const marqueeRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !marqueeRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to('.footer-marquee-track', {
+        xPercent: -50,
+        duration: 40,
+        ease: 'none',
+        repeat: -1,
+      });
+    }, marqueeRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const marqueeText = `${BRAND_DATA.tagline} • `.repeat(8);
+
   return (
-    <footer className="relative z-10 border-t border-stroke bg-bg pt-14 pb-10">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
+    <footer className="relative z-10 border-t border-stroke bg-bg pb-10 overflow-hidden">
+      {/* Flipped Background Video */}
+      <HlsBackgroundVideo
+        src={FOOTER_VIDEO_URL}
+        flipped
+        overlayClassName="bg-black/65"
+        fadeBottom={false}
+      />
+
+      {/* Moving Tagline Marquee */}
+      <div
+        ref={marqueeRef}
+        className="relative z-10 w-full overflow-hidden border-b border-stroke/80 py-5 mb-12"
+      >
+        <div className="footer-marquee-track flex w-max whitespace-nowrap">
+          <span className="font-display italic text-4xl md:text-6xl text-text-primary/25 tracking-tight pr-4">
+            {marqueeText}
+          </span>
+          <span
+            className="font-display italic text-4xl md:text-6xl text-text-primary/25 tracking-tight pr-4"
+            aria-hidden="true"
+          >
+            {marqueeText}
+          </span>
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-4">
@@ -30,10 +80,10 @@ export const SiteFooter: React.FC = () => {
                 className="h-7 w-auto object-contain select-none"
               />
             </Link>
-            <p className="text-sm text-muted max-w-sm leading-relaxed">
+            <p className="text-sm text-text-primary/80 max-w-sm leading-relaxed">
               {BRAND_DATA.tagline}
             </p>
-            <p className="text-xs text-muted/85 max-w-sm leading-relaxed">
+            <p className="text-xs text-muted max-w-sm leading-relaxed">
               {BRAND_DATA.credibilityAnchor}
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -48,7 +98,7 @@ export const SiteFooter: React.FC = () => {
               </a>
               <a
                 href={`mailto:${BRAND_DATA.email}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-stroke bg-surface hover:border-brand-blue/50 text-text-primary px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-full border border-stroke bg-surface/90 hover:border-brand-blue/50 text-text-primary px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap"
               >
                 <Mail className="w-3.5 h-3.5 text-brand-blue" aria-hidden="true" />
                 <span>{BRAND_DATA.email}</span>
@@ -66,7 +116,7 @@ export const SiteFooter: React.FC = () => {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-sm text-text-primary/80 hover:text-text-primary transition-colors inline-flex items-center gap-2"
+                    className="text-sm text-text-primary/85 hover:text-text-primary transition-colors inline-flex items-center gap-2"
                   >
                     <span>{item.label}</span>
                   </Link>
@@ -87,7 +137,7 @@ export const SiteFooter: React.FC = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-text-primary/80 hover:text-text-primary transition-colors inline-flex items-center gap-1"
+                    className="text-sm text-text-primary/85 hover:text-text-primary transition-colors inline-flex items-center gap-1"
                   >
                     <span>{link.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-muted" aria-hidden="true" />

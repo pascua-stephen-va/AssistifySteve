@@ -15,7 +15,7 @@ export const ReadingProgressBar: React.FC = () => {
     <div
       aria-hidden="true"
       data-testid="reading-progress-bar"
-      className="fixed top-16 left-0 right-0 z-[45] h-[2px] bg-transparent pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-transparent pointer-events-none"
     >
       <motion.div
         data-testid="reading-progress-fill"

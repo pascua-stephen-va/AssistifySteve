@@ -59,7 +59,7 @@ export const Hero: React.FC = () => {
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden bg-bg px-6 pt-16 pb-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-bg px-6 pt-24 pb-20"
     >
       <HlsBackgroundVideo src={HERO_VIDEO_URL} overlayClassName="bg-black/45" fadeBottom />
 

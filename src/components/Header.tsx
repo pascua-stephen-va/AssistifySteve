@@ -69,16 +69,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCommandPalette }) => {
 
   return (
     <>
-      <header
-        className={cn(
-          'sticky top-0 z-50 w-full transition-colors duration-200 border-b',
-          scrolled
-            ? 'bg-bg/90 backdrop-blur-xl border-stroke/90 shadow-md shadow-black/30'
-            : 'bg-bg/75 backdrop-blur-md border-stroke/40'
-        )}
-      >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 h-16 flex items-center justify-between gap-4">
-          {/* Left Zone: Brand */}
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+        <div
+          className={cn(
+            'pointer-events-auto w-full md:w-auto rounded-full border transition-all duration-300 px-3.5 sm:px-4 h-13 sm:h-14 flex items-center justify-between md:justify-center gap-3 md:gap-5',
+            scrolled
+              ? 'bg-bg/90 backdrop-blur-xl border-white/15 shadow-2xl shadow-black/70'
+              : 'bg-surface/80 backdrop-blur-xl border-stroke/90 shadow-xl shadow-black/50'
+          )}
+        >
+          {/* Left Zone: Circular Brand Emblem & Name */}
           {renderLogoBadge()}
 
           {/* Center Zone: Desktop Route Navigation */}
@@ -94,9 +94,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCommandPalette }) => {
                   to={item.to}
                   end={item.to === '/'}
                   className={cn(
-                    'relative px-3.5 py-2 text-sm rounded-full whitespace-nowrap shrink-0 transition-colors duration-200',
+                    'relative px-3.5 py-1.5 text-sm rounded-full whitespace-nowrap shrink-0 transition-colors duration-200',
                     isActive
-                      ? 'text-text-primary font-medium bg-surface border border-stroke'
+                      ? 'text-text-primary font-medium bg-bg border border-stroke'
                       : 'text-muted hover:text-text-primary border border-transparent'
                   )}
                 >
@@ -114,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCommandPalette }) => {
                 onClick={onOpenCommandPalette}
                 aria-label="Open command palette (Cmd+K)"
                 title="Quick navigate (Cmd+K / Ctrl+K)"
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs rounded-full px-3 py-2 border border-stroke bg-surface/80 text-muted hover:text-text-primary hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs rounded-full px-3 py-1.5 border border-stroke bg-bg/85 text-muted hover:text-text-primary hover:border-white/20 transition-colors whitespace-nowrap shrink-0"
               >
                 <Search className="w-3.5 h-3.5" aria-hidden="true" />
                 <kbd className="font-mono text-[11px] tracking-tight text-muted/90">⌘K</kbd>
@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCommandPalette }) => {
               href={BRAND_DATA.booking}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-text-primary text-bg hover:bg-text-primary/90 px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-text-primary text-bg hover:bg-text-primary/90 px-4 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
             >
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Book a Call</span>
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCommandPalette }) => {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-sheet"
               aria-label="Open navigation menu"
-              className="inline-flex md:hidden w-9 h-9 rounded-full bg-surface border border-stroke items-center justify-center text-text-primary hover:bg-stroke/50 transition-colors shrink-0"
+              className="inline-flex md:hidden w-9 h-9 rounded-full bg-bg border border-stroke items-center justify-center text-text-primary hover:bg-stroke/50 transition-colors shrink-0"
             >
               <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
